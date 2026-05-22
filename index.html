@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AURUM — Men's Luxury Accessories</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader" class="loader">
+  <div class="loader-inner">
+    <span class="loader-logo">AURUM</span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- BACK TO TOP -->
+<button id="backToTop" class="back-to-top" title="Back to Top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-left">
+    <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <a class="brand-logo" href="#" onclick="showPage('home')">AURUM</a>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+    <li><a href="#" onclick="showPage('support')">Support</a></li>
+    <li class="mobile-only"><a href="#" onclick="showPage('wishlist')">Wishlist</a></li>
+    <li class="mobile-only"><a href="#" onclick="showPage('account')">Account</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <input type="text" id="navSearch" placeholder="Search accessories…" autocomplete="off"/>
+      <i class="fas fa-search"></i>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+    <button class="nav-icon" onclick="showPage('wishlist')" title="Wishlist"><i class="fas fa-heart"></i><span class="badge" id="wishBadge">0</span></button>
+    <button class="nav-icon" onclick="showPage('cart')" title="Cart"><i class="fas fa-shopping-bag"></i><span class="badge" id="cartBadge">0</span></button>
+    <button class="nav-icon" onclick="showPage('account')" title="Account"><i class="fas fa-user"></i></button>
+  </div>
+</nav>
+
+<!-- MOBILE SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+  <div class="sidebar-logo">AURUM</div>
+  <ul>
+    <li><a href="#" onclick="showPage('home');closeSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="#" onclick="showPage('shop');closeSidebar()"><i class="fas fa-gem"></i> Shop</a></li>
+    <li><a href="#" onclick="showPage('wishlist');closeSidebar()"><i class="fas fa-heart"></i> Wishlist</a></li>
+    <li><a href="#" onclick="showPage('cart');closeSidebar()"><i class="fas fa-shopping-bag"></i> Cart</a></li>
+    <li><a href="#" onclick="showPage('account');closeSidebar()"><i class="fas fa-user"></i> Account</a></li>
+    <li><a href="#" onclick="showPage('support');closeSidebar()"><i class="fas fa-headset"></i> Support</a></li>
+  </ul>
+</aside>
+
+<!-- ===== PAGES ===== -->
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tag">NEW COLLECTION 2025</p>
+      <h1 class="hero-title">ADORN<br/><em>THE MAN</em></h1>
+      <p class="hero-sub">Luxury chains, rings, pendants & accessories crafted for the modern gentleman.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('shop')">Explore Collection</button>
+        <button class="btn-outline" onclick="scrollToSection('featured')">View Lookbook</button>
+      </div>
+    </div>
+    <div class="hero-badge-float">EST. 1998</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>CHAINS &nbsp;·&nbsp; PENDANTS &nbsp;·&nbsp; RINGS &nbsp;·&nbsp; BRACELETS &nbsp;·&nbsp; EARRINGS &nbsp;·&nbsp; CUFFLINKS &nbsp;·&nbsp; WATCHES &nbsp;·&nbsp; CHAINS &nbsp;·&nbsp; PENDANTS &nbsp;·&nbsp; RINGS &nbsp;·&nbsp; BRACELETS &nbsp;·&nbsp; EARRINGS &nbsp;·&nbsp; CUFFLINKS &nbsp;·&nbsp; WATCHES &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section" id="featured">
+    <div class="section-header">
+      <h2>SHOP BY CATEGORY</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="filterCategory('Chains')">
+        <div class="cat-img cat-chain"></div>
+        <span>Chains</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('Pendants')">
+        <div class="cat-img cat-pendant"></div>
+        <span>Pendants</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('Rings')">
+        <div class="cat-img cat-ring"></div>
+        <span>Rings</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('Bracelets')">
+        <div class="cat-img cat-bracelet"></div>
+        <span>Bracelets</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('Earrings')">
+        <div class="cat-img cat-earring"></div>
+        <span>Earrings</span>
+      </div>
+      <div class="cat-card" onclick="filterCategory('Watches')">
+        <div class="cat-img cat-watch"></div>
+        <span>Watches</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="products-section">
+    <div class="section-header">
+      <h2>NEW ARRIVALS</h2>
+      <div class="gold-line"></div>
+      <a href="#" onclick="showPage('shop')" class="see-all">See All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="product-grid" id="homeProducts"></div>
+  </section>
+
+  <!-- BANNER STRIP -->
+  <section class="promo-banner">
+    <div class="promo-content">
+      <h2>UP TO <span>40% OFF</span></h2>
+      <p>On Selected Chains, Rings & Pendants — Limited Time</p>
+      <button class="btn-primary" onclick="showPage('shop')">Shop the Sale</button>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="products-section">
+    <div class="section-header">
+      <h2>BEST SELLERS</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="product-grid" id="bestSellers"></div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <h2>JOIN THE INNER CIRCLE</h2>
+    <p>Exclusive drops, early access, and private sales — for members only.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Your email address" required/>
+      <button type="submit" class="btn-primary">Subscribe</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>AURUM</h3>
+        <p>Luxury men's accessories since 1998. Crafted with precision, worn with purpose.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#" onclick="filterCategory('Chains')">Chains</a></li>
+          <li><a href="#" onclick="filterCategory('Rings')">Rings</a></li>
+          <li><a href="#" onclick="filterCategory('Pendants')">Pendants</a></li>
+          <li><a href="#" onclick="filterCategory('Bracelets')">Bracelets</a></li>
+          <li><a href="#" onclick="filterCategory('Watches')">Watches</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('support')">Customer Support</a></li>
+          <li><a href="#" onclick="showPage('support')">Returns & Exchange</a></li>
+          <li><a href="#" onclick="showPage('support')">FAQ</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Size Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('account')">My Profile</a></li>
+          <li><a href="#" onclick="showPage('cart')">My Cart</a></li>
+          <li><a href="#" onclick="showPage('wishlist')">Wishlist</a></li>
+          <li><a href="#" onclick="showPage('account')">Order History</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AURUM Luxury Accessories. All rights reserved.</p>
+      <p>Made with <i class="fas fa-gem"></i> for the modern gentleman.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- SHOP PAGE -->
+<div class="page" id="page-shop">
+  <div class="shop-layout">
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-panel" id="filterPanel">
+      <div class="filter-header">
+        <h3>FILTERS</h3>
+        <button onclick="resetFilters()" class="reset-btn">Reset</button>
+      </div>
+      <div class="filter-group">
+        <h4>CATEGORY</h4>
+        <label><input type="checkbox" name="cat" value="Chains" onchange="applyFilters()"> Chains</label>
+        <label><input type="checkbox" name="cat" value="Pendants" onchange="applyFilters()"> Pendants</label>
+        <label><input type="checkbox" name="cat" value="Rings" onchange="applyFilters()"> Rings</label>
+        <label><input type="checkbox" name="cat" value="Bracelets" onchange="applyFilters()"> Bracelets</label>
+        <label><input type="checkbox" name="cat" value="Earrings" onchange="applyFilters()"> Earrings</label>
+        <label><input type="checkbox" name="cat" value="Watches" onchange="applyFilters()"> Watches</label>
+        <label><input type="checkbox" name="cat" value="Cufflinks" onchange="applyFilters()"> Cufflinks</label>
+      </div>
+      <div class="filter-group">
+        <h4>PRICE RANGE</h4>
+        <input type="range" id="priceRange" min="0" max="50000" value="50000" oninput="updatePriceLabel(this.value);applyFilters()"/>
+        <span id="priceLabel">Up to ₹50,000</span>
+      </div>
+      <div class="filter-group">
+        <h4>MATERIAL</h4>
+        <label><input type="checkbox" name="mat" value="Gold" onchange="applyFilters()"> Gold</label>
+        <label><input type="checkbox" name="mat" value="Silver" onchange="applyFilters()"> Silver</label>
+        <label><input type="checkbox" name="mat" value="Platinum" onchange="applyFilters()"> Platinum</label>
+        <label><input type="checkbox" name="mat" value="Steel" onchange="applyFilters()"> Steel</label>
+      </div>
+      <div class="filter-group">
+        <h4>RATING</h4>
+        <label><input type="radio" name="rat" value="4" onchange="applyFilters()"> 4★ & above</label>
+        <label><input type="radio" name="rat" value="3" onchange="applyFilters()"> 3★ & above</label>
+        <label><input type="radio" name="rat" value="0" onchange="applyFilters()" checked> All</label>
+      </div>
+    </aside>
+
+    <!-- PRODUCT AREA -->
+    <div class="shop-main">
+      <div class="shop-toolbar">
+        <div class="results-count"><span id="resultCount">0</span> Products</div>
+        <div class="sort-wrap">
+          <label>Sort:</label>
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="default">Default</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="rating">Best Rated</option>
+            <option value="new">New Arrivals</option>
+          </select>
+        </div>
+        <button class="filter-toggle-btn" onclick="toggleFilterPanel()"><i class="fas fa-sliders-h"></i> Filters</button>
+      </div>
+      <div class="product-grid" id="shopProducts"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST PAGE -->
+<div class="page" id="page-wishlist">
+  <div class="page-hero-mini">
+    <h1>MY WISHLIST</h1>
+    <p>Items you love, saved for later.</p>
+  </div>
+  <div class="container">
+    <div class="product-grid" id="wishlistProducts"></div>
+    <div id="emptyWishlist" class="empty-state" style="display:none">
+      <i class="fas fa-heart"></i>
+      <p>Your wishlist is empty.</p>
+      <button class="btn-primary" onclick="showPage('shop')">Browse Shop</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div class="page-hero-mini">
+    <h1>SHOPPING BAG</h1>
+    <p>Review your selections before checkout.</p>
+  </div>
+  <div class="container cart-layout">
+    <div class="cart-items" id="cartItems"></div>
+    <div id="emptyCart" class="empty-state" style="display:none">
+      <i class="fas fa-shopping-bag"></i>
+      <p>Your bag is empty.</p>
+      <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+    </div>
+    <div class="cart-summary" id="cartSummary">
+      <h3>ORDER SUMMARY</h3>
+      <div class="summary-row"><span>Subtotal</span><span id="subTotal">₹0</span></div>
+      <div class="summary-row"><span>Tax (18% GST)</span><span id="taxAmt">₹0</span></div>
+      <div class="summary-row"><span>Delivery</span><span id="deliveryAmt">₹99</span></div>
+      <div class="summary-row total"><span>Total</span><span id="grandTotal">₹0</span></div>
+      <button class="btn-primary full-width" onclick="checkout()">Proceed to Checkout</button>
+      <button class="btn-outline full-width" onclick="showPage('shop')">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH PAGE -->
+<div class="page" id="page-account">
+  <!-- LOGIN/SIGNUP shown when logged out, Dashboard when logged in -->
+  <div id="authSection">
+    <div class="auth-bg">
+      <div class="auth-card glass">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+          <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+        </div>
+        <!-- LOGIN -->
+        <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+          <h2>WELCOME BACK</h2>
+          <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Password</label><input type="password" id="loginPass" required placeholder="••••••••"/></div>
+          <div class="form-row"><label class="check-label"><input type="checkbox" id="rememberMe"/> Remember me</label><a href="#" class="forgot">Forgot password?</a></div>
+          <button type="submit" class="btn-primary full-width">Login</button>
+        </form>
+        <!-- SIGNUP -->
+        <form id="signupForm" class="auth-form hidden" onsubmit="handleSignup(event)">
+          <h2>CREATE ACCOUNT</h2>
+          <div class="form-group"><label>Full Name</label><input type="text" id="signupName" required placeholder="Your Name"/></div>
+          <div class="form-group"><label>Email</label><input type="email" id="signupEmail" required placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Password</label><input type="password" id="signupPass" required placeholder="Min 6 characters"/></div>
+          <div class="form-group"><label>Confirm Password</label><input type="password" id="signupConfirm" required placeholder="Repeat password"/></div>
+          <button type="submit" class="btn-primary full-width">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (shown when logged in) -->
+  <div id="dashboardSection" style="display:none">
+    <div class="page-hero-mini"><h1>MY ACCOUNT</h1></div>
+    <div class="container dashboard-grid">
+      <div class="dash-card glass profile-card">
+        <div class="avatar"><i class="fas fa-user-circle"></i></div>
+        <h3 id="dashName">Username</h3>
+        <p id="dashEmail">email@example.com</p>
+        <button class="btn-outline sm-btn" onclick="logoutUser()">Logout</button>
+      </div>
+      <div class="dash-card glass">
+        <h4><i class="fas fa-box"></i> Order History</h4>
+        <div id="orderHistory"><p class="muted">No orders yet.</p></div>
+      </div>
+      <div class="dash-card glass">
+        <h4><i class="fas fa-heart"></i> Saved Items</h4>
+        <p class="muted" id="savedCount">0 items in wishlist</p>
+        <button class="btn-outline sm-btn" onclick="showPage('wishlist')">View Wishlist</button>
+      </div>
+      <div class="dash-card glass">
+        <h4><i class="fas fa-eye"></i> Recently Viewed</h4>
+        <div class="recent-grid" id="recentViewed"></div>
+      </div>
+      <div class="dash-card glass">
+        <h4><i class="fas fa-map-marker-alt"></i> Saved Address</h4>
+        <form onsubmit="saveAddress(event)" class="addr-form">
+          <input type="text" id="addrInput" placeholder="Enter delivery address" value=""/>
+          <button type="submit" class="btn-primary sm-btn">Save</button>
+        </form>
+        <p class="muted" id="savedAddr"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT PAGE -->
+<div class="page" id="page-support">
+  <div class="page-hero-mini"><h1>CUSTOMER SUPPORT</h1><p>We're here to help, 24/7.</p></div>
+  <div class="container support-grid">
+    <!-- CONTACT CARDS -->
+    <div class="support-card glass">
+      <i class="fas fa-phone-alt"></i>
+      <h4>Call Us</h4>
+      <p>+91 1800 123 4567</p>
+      <a href="tel:+911800123456" class="btn-primary sm-btn">Call Now</a>
+    </div>
+    <div class="support-card glass">
+      <i class="fas fa-envelope"></i>
+      <h4>Email Us</h4>
+      <p>support@aurum.com</p>
+      <a href="mailto:support@aurum.com" class="btn-primary sm-btn">Send Email</a>
+    </div>
+    <div class="support-card glass">
+      <i class="fas fa-comments"></i>
+      <h4>Live Chat</h4>
+      <p>Chat with our expert stylists</p>
+      <button class="btn-primary sm-btn" onclick="openChat()">Start Chat</button>
+    </div>
+  </div>
+
+  <!-- COMPLAINT FORM -->
+  <div class="container">
+    <div class="support-form-wrap glass">
+      <h3>RAISE A COMPLAINT</h3>
+      <form onsubmit="submitComplaint(event)" class="support-form">
+        <div class="form-row-2">
+          <div class="form-group"><label>Full Name</label><input type="text" required placeholder="Your Name"/></div>
+          <div class="form-group"><label>Email</label><input type="email" required placeholder="your@email.com"/></div>
+        </div>
+        <div class="form-group"><label>Order ID (optional)</label><input type="text" placeholder="e.g. ORD-12345"/></div>
+        <div class="form-group"><label>Issue Type</label>
+          <select><option>Damaged Product</option><option>Wrong Item</option><option>Delivery Delay</option><option>Return Request</option><option>Other</option></select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea rows="4" required placeholder="Describe your issue…"></textarea></div>
+        <button type="submit" class="btn-primary">Submit Complaint</button>
+      </form>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-wrap">
+      <h3>FREQUENTLY ASKED QUESTIONS</h3>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div class="chat-modal glass" id="chatModal" style="display:none">
+    <div class="chat-header">
+      <span><i class="fas fa-headset"></i> AURUM Support</span>
+      <button onclick="closeChat()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">Hello! How can we help you today?</div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type a message…" onkeydown="chatKeydown(event)"/>
+      <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="product-modal glass" id="productModal">
+    <button class="modal-close" onclick="closeModalBtn()"><i class="fas fa-times"></i></button>
+    <div class="modal-grid">
+      <div class="modal-img-wrap">
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-badge" id="modalBadge"></div>
+      </div>
+      <div class="modal-info">
+        <p class="modal-cat" id="modalCat"></p>
+        <h2 id="modalName"></h2>
+        <p class="modal-brand" id="modalBrand"></p>
+        <div class="modal-rating" id="modalRating"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-orig" id="modalOrig"></span>
+          <span class="modal-disc" id="modalDisc"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-row"><span class="label">Material:</span><span id="modalMat"></span></div>
+        <div class="modal-row"><span class="label">Delivery:</span><span>Free delivery in 3-5 days</span></div>
+        <div class="modal-row"><span class="label">Returns:</span><span>30-day easy returns</span></div>
+        <div class="qty-row">
+          <span class="label">Qty:</span>
+          <button onclick="changeModalQty(-1)">−</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="addToCartModal()"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+          <button class="btn-outline" onclick="toggleWishModal()"><i class="fas fa-heart" id="modalWishIcon"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
